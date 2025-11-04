@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running Dog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, #90EE90 0%, #7BC87B 100%);
+            border-top: 3px solid #5FA05A;
+        }
+
+        .dog-container {
+            position: absolute;
+            bottom: 100px;
+            left: -150px;
+            animation: runAcross 8s linear infinite;
+        }
+
+        @keyframes runAcross {
+            0% {
+                left: -150px;
+            }
+            100% {
+                left: 100vw;
+            }
+        }
+
+        .dog {
+            width: 120px;
+            height: 80px;
+            position: relative;
+        }
+
+        .dog-body {
+            position: absolute;
+            width: 80px;
+            height: 45px;
+            background: #8B4513;
+            border-radius: 40px 40px 30px 30px;
+            bottom: 20px;
+            left: 20px;
+            animation: bounce 0.4s ease-in-out infinite;
+        }
+
+        .dog-head {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #8B4513;
+            border-radius: 50%;
+            bottom: 35px;
+            left: 80px;
+            animation: bounce 0.4s ease-in-out infinite;
+        }
+
+        .dog-snout {
+            position: absolute;
+            width: 25px;
+            height: 20px;
+            background: #A0522D;
+            border-radius: 10px;
+            bottom: 5px;
+            right: -18px;
+        }
+
+        .dog-nose {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #000;
+            border-radius: 50%;
+            bottom: 10px;
+            right: -22px;
+        }
+
+        .dog-ear {
+            position: absolute;
+            width: 15px;
+            height: 25px;
+            background: #654321;
+            border-radius: 10px;
+            top: 0;
+            left: 5px;
+        }
+
+        .dog-eye {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #000;
+            border-radius: 50%;
+            top: 12px;
+            right: 8px;
+        }
+
+        .dog-tail {
+            position: absolute;
+            width: 30px;
+            height: 8px;
+            background: #8B4513;
+            border-radius: 10px;
+            bottom: 40px;
+            left: 5px;
+            transform-origin: left center;
+            animation: wagTail 0.2s ease-in-out infinite;
+        }
+
+        .dog-leg {
+            position: absolute;
+            width: 10px;
+            height: 25px;
+            background: #8B4513;
+            border-radius: 5px;
+            bottom: 0;
+        }
+
+        .leg-front-1 {
+            left: 60px;
+            animation: legRun1 0.4s linear infinite;
+        }
+
+        .leg-front-2 {
+            left: 70px;
+            animation: legRun2 0.4s linear infinite;
+        }
+
+        .leg-back-1 {
+            left: 25px;
+            animation: legRun2 0.4s linear infinite;
+        }
+
+        .leg-back-2 {
+            left: 35px;
+            animation: legRun1 0.4s linear infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes wagTail {
+            0%, 100% {
+                transform: rotate(-20deg);
+            }
+            50% {
+                transform: rotate(20deg);
+            }
+        }
+
+        @keyframes legRun1 {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(30deg);
+            }
+        }
+
+        @keyframes legRun2 {
+            0%, 100% {
+                transform: rotate(30deg);
+            }
+            50% {
+                transform: rotate(0deg);
+            }
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.8;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 80px;
+            height: 30px;
+            top: 50px;
+            left: 100px;
+            animation: float 20s linear infinite;
+        }
+
+        .cloud1::before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 10px;
+        }
+
+        .cloud1::after {
+            width: 50px;
+            height: 35px;
+            top: -15px;
+            right: 10px;
+        }
+
+        .cloud2 {
+            width: 100px;
+            height: 35px;
+            top: 100px;
+            right: 150px;
+            animation: float 25s linear infinite;
+        }
+
+        .cloud2::before {
+            width: 50px;
+            height: 45px;
+            top: -25px;
+            left: 15px;
+        }
+
+        .cloud2::after {
+            width: 60px;
+            height: 40px;
+            top: -20px;
+            right: 15px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(100vw);
+            }
+        }
+
+        .title {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 48px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">🐕 One Dog Running 🐕</h1>
+
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <div class="dog-container">
+        <div class="dog">
+            <div class="dog-leg leg-front-1"></div>
+            <div class="dog-leg leg-front-2"></div>
+            <div class="dog-leg leg-back-1"></div>
+            <div class="dog-leg leg-back-2"></div>
+            <div class="dog-body"></div>
+            <div class="dog-tail"></div>
+            <div class="dog-head">
+                <div class="dog-ear"></div>
+                <div class="dog-eye"></div>
+                <div class="dog-snout"></div>
+                <div class="dog-nose"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ground"></div>
+</body>
+</html>
